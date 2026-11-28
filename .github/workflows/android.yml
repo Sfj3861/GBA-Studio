@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Set up JDK
         uses: actions/setup-java@v5
         with:
@@ -40,9 +40,10 @@ jobs:
       - name: Install Android build tools
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: "8.9"
+          cache-provider: basic
       - name: Run Beta-1 unit tests
         run: gradle --no-daemon :app:testBetaUnitTest
 
@@ -51,7 +52,7 @@ jobs:
       - name: Rename Beta-1 APK
         run: cp app/build/outputs/apk/beta/app-beta.apk GBA-Studio-Beta-1.apk
       - name: Upload Beta-1 APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: gba-studio-beta-1
           path: GBA-Studio-Beta-1.apk
