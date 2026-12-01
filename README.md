@@ -39,6 +39,14 @@ This is an evolving development build, not yet a complete GBA IDE.
 
 GitHub Actions runs JVM unit tests for the `beta` variant and assembles an installable Beta-1 APK (`GBA-Studio-Beta-1.apk`) for branch pushes. The beta variant is derived from the release build type (non-debuggable) and uses the runner's debug signing key so the artifact can be installed without storing signing credentials in the repository. Because the CI runner's key is ephemeral, a later beta APK may not be able to update an earlier installation; uninstalling the previous beta may be necessary. This is not stable-release signing. Physical-device testing remains required.
 
+## Data storage and Android backup
+
+Projects are stored in the app-private `filesDir/gba-projects` directory. This prevents ordinary access by other apps, but it does not by itself exclude the files from Android backup.
+
+The manifest currently sets `android:allowBackup="true"`. The legacy and current Android backup-rule files exclude only the `gba_studio_ai_secure.xml` shared-preferences file; they do not exclude the project directory or the `gba_studio_ai_backend` preferences that store the backend URL. Therefore, Android Auto Backup or device-to-device transfer may include project files and the saved backend URL, depending on Android version, device implementation and the user's backup settings. This is separate from AI context sharing: GBA Studio does not automatically send project files to an AI backend.
+
+Do not store API keys or other credentials in project files. If the intended product policy becomes strictly local-only with no Android backup, the manifest and both backup-rule configurations must be changed together.
+
 ## Build requirements
 
 - Android Studio with Android SDK 35.
