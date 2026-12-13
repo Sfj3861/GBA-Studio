@@ -6,7 +6,7 @@
 - [x] Introductory tutorial
 - [x] Native C++/JNI bootstrap
 - [x] Green CI build and debug APK artifact generation (previous validation)
-- [x] Beta-1 variant, unit tests and installable APK artifact (CI verified on 26 November 2026; push and PR checks passed on commit 4d182b16)
+- [x] Beta-1 variant, unit tests and installable APK artifact (CI verified on 1 December 2026; push and PR checks passed on commit 7915d283)
 - [ ] Physical-device verification
 
 ## Milestone 1 — Project workspace
